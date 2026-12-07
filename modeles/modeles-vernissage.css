@@ -502,6 +502,20 @@ h2::after {
   margin: 0;
 }
 
+.pied-vernissage .monogramme {
+  font-family: var(--titre);
+  font-style: italic;
+  font-size: 2.3rem;
+  line-height: 1.15;
+  color: var(--craie);
+  margin-bottom: 6px;
+}
+
+.pied-vernissage .monogramme span {
+  color: var(--taupe);
+  font-size: 0.75em;
+}
+
 .signature-nisolovi {
   font-family: Arial, sans-serif;
   font-size: 0.8rem;
