@@ -99,7 +99,7 @@ body {
   align-items: center;
   gap: 40px;
   padding: 72px max(24px, 6vw) 0;
-  min-height: 620px;
+  min-height: 640px;
   color: var(--texte);
   background:
     radial-gradient(ellipse at 78% 35%, rgba(203, 187, 167, 0.14), transparent 58%),
@@ -180,11 +180,11 @@ body {
   color: var(--galerie);
 }
 
-/* Cadre visuel galerie */
+/* Arche photo galerie */
 .hero-visuel {
   position: relative;
-  width: min(100%, 370px);
-  aspect-ratio: 4 / 5;
+  width: min(100%, 380px);
+  aspect-ratio: 400 / 540;
   justify-self: start;
   align-self: end;
   animation: visuel-entree 1.2s ease-out both;
@@ -193,14 +193,14 @@ body {
 .cadre-hero-photo {
   position: absolute;
   inset: 0;
-  border-radius: 6px 6px 0 0;
+  border-radius: 999px 999px 0 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 30%, rgba(203, 187, 167, 0.2), transparent 55%),
-    linear-gradient(160deg, #272b33 0%, #17191e 55%, #0d0e11 100%);
-  border: 1px solid rgba(203, 187, 167, 0.28);
-  border-bottom: none;
-  box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.5);
+    radial-gradient(circle at 50% 25%, rgba(203, 187, 167, 0.18), transparent 55%),
+    linear-gradient(180deg, #242830 0%, #14161a 65%, #0c0d0f 100%);
+  box-shadow:
+    0 0 0 6px rgba(203, 187, 167, 0.22),
+    0 -12px 35px rgba(0, 0, 0, 0.55);
 }
 
 .image-hero-vernissage {
@@ -208,7 +208,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
+  transform: scale(1.03);
 }
 
 @keyframes visuel-entree {
@@ -340,7 +341,7 @@ h2::after {
   max-width: 230px;
   aspect-ratio: 3 / 4.2;
   margin: 0;
-  border-radius: 4px;
+  border-radius: 999px 999px 4px 4px;
   overflow: hidden;
   border: 1px solid var(--bordure);
   background-color: var(--galerie-clair);
@@ -351,7 +352,8 @@ h2::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
+  transform: scale(1.03);
 }
 
 .photo-1 {
@@ -482,4 +484,120 @@ h2::after {
 
 .carte-info-galerie p {
   margin: 0;
-  font-size: 0.98
+  font-size: 0.98rem;
+  color: var(--texte-doux);
+}
+
+/* ---------- Pied de page ---------- */
+.pied-vernissage {
+  text-align: center;
+  padding: 44px 16px 36px;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+  background: var(--fond-bas);
+  border-top: 1px solid var(--bordure);
+}
+
+.pied-vernissage p {
+  margin: 0;
+}
+
+.signature-nisolovi {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  margin-top: 14px !important;
+}
+
+.signature-nisolovi a {
+  color: #9cd159;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 820px) {
+  .hero-vernissage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 56px;
+    text-align: center;
+  }
+
+  .hero-texte {
+    justify-self: center;
+    padding-bottom: 0;
+  }
+
+  .date-lieu {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .hero-vernissage h1 .titre-ligne,
+  .hero-vernissage h1 .esperluette,
+  .hero-vernissage h1 .titre-accent {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .hero-visuel {
+    justify-self: center;
+    width: min(78%, 320px);
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .conteneur-vernissage > section {
+    padding: 48px 0;
+  }
+
+  .conteneur-vernissage > .bloc-visiteurs {
+    padding: 48px 24px;
+  }
+
+  .etape-horaire {
+    grid-template-columns: 3.6rem 1fr;
+    column-gap: 2.2rem;
+  }
+
+  .frise-horaires::before {
+    left: calc(3.6rem + 1.1rem);
+  }
+
+  .etape-horaire::before {
+    left: calc(3.6rem + 1.1rem - 4px);
+  }
+
+  .heure {
+    font-size: 1.45rem;
+  }
+
+  .galerie {
+    gap: 10px;
+  }
+
+  .photo-2 {
+    margin-top: 22px;
+  }
+
+  .photo-carte figcaption {
+    font-size: 0.9rem;
+  }
+
+  .grille-galerie {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .carte-info-galerie + .carte-info-galerie {
+    border-left: none;
+    border-top: 1px solid var(--bordure);
+    padding-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-visuel { animation: none; }
+}
