@@ -1,0 +1,590 @@
+/* ==========================================================
+   Nisolovi Web Design — Feuille de style principale
+   Base sombre + accents verts (#6ea832) + mobile-first
+   ========================================================== */
+
+:root {
+  --fond-page: #0b0d0e;
+  --fond-bandeau: #050505;
+  --fond-carte: #14171a;
+  --fond-sous-carte: #1c2024;
+  --bordure: #262b30;
+  --bordure-claire: #2e343b;
+  --texte: #e5e7eb;
+  --texte-doux: #9ca3af;
+  --texte-clair: #d1d5db;
+  --vert: #6ea832;
+  --vert-vif: #84c43f;
+  --vert-doux: #9cd159;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  background-color: var(--fond-page);
+  color: var(--texte);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vert-vif);
+  outline-offset: 2px;
+}
+
+/* ---------- En-tête & logo ---------- */
+header {
+  background-color: var(--fond-bandeau);
+  padding: 18px 20px;
+  border-bottom: 3px solid var(--vert);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-banniere {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  border: none;
+  background-color: transparent;
+  margin-top: 0;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at center, black 58%, transparent 96%);
+  mask-image: radial-gradient(ellipse 72% 72% at center, black 58%, transparent 96%);
+}
+
+.titre-masque-visuel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Structure générale ---------- */
+.mise-en-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 210px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+}
+
+nav a {
+  display: block;
+  background-color: var(--fond-carte);
+  color: #f3f4f6;
+  text-decoration: none;
+  padding: 11px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--vert);
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: var(--vert);
+  border-color: var(--vert);
+  color: #050505;
+  transform: translateX(4px);
+}
+
+.contenu-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 32px;
+  background-color: var(--fond-carte);
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--bordure);
+}
+
+h2 {
+  color: #ffffff;
+  border-left: 5px solid var(--vert);
+  padding-left: 12px;
+  margin: 0 0 14px 0;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.25;
+}
+
+h3 {
+  color: var(--vert-doux);
+  margin-top: 0;
+}
+
+.intro-section {
+  color: var(--texte-clair);
+  margin: 0 0 14px 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-top: 10px;
+  border: 1px solid var(--bordure-claire);
+  background-color: var(--fond-page);
+}
+
+/* ---------- Badges & boutons ---------- */
+.badge-service {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: var(--vert-doux);
+  background-color: rgba(110, 168, 50, 0.14);
+  border: 1px solid rgba(110, 168, 50, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.lien-details,
+.bouton-contact {
+  display: inline-block;
+  background-color: var(--vert);
+  color: #050505;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.92rem;
+  padding: 11px 18px;
+  border-radius: 6px;
+  margin-top: 14px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lien-details:hover,
+.bouton-contact:hover {
+  background-color: var(--vert-vif);
+  transform: translateY(-1px);
+}
+
+/* ---------- Services & Tarifs ---------- */
+.liste-services,
+.grille-tarifs,
+.points-a-propos,
+.liste-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.carte-service,
+.carte-tarif,
+.carte-projet {
+  background-color: var(--fond-sous-carte);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure-claire);
+  border-top: 3px solid var(--vert);
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-service h3,
+.carte-projet h3 {
+  margin: 10px 0 8px 0;
+  font-size: 1.15rem;
+}
+
+.carte-service p,
+.carte-projet p {
+  margin: 0;
+  color: var(--texte-clair);
+  font-size: 0.95rem;
+}
+
+.carte-service .lien-details {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.carte-tarif h3 {
+  margin: 10px 0 4px 0;
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.detail-tarif {
+  margin: 0 0 14px 0;
+  font-size: 0.9rem;
+  color: var(--vert-doux);
+}
+
+.liste-inclus {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--texte-clair);
+  font-size: 0.92rem;
+}
+
+.liste-inclus li::before {
+  content: "✓ ";
+  color: var(--vert-vif);
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+.note-tarif {
+  margin: 16px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+/* ---------- Bandeau réalisations ---------- */
+.bandeau-realisations,
+.bandeau-avis {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.piste-defilante {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: defilement-bandeau 24s linear infinite;
+}
+
+.piste-defilante img {
+  width: 250px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.piste-defilante:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- Avis clients ---------- */
+.piste-avis {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: defilement-bandeau 32s linear infinite;
+}
+
+.piste-avis:hover {
+  animation-play-state: paused;
+}
+
+.carte-avis {
+  width: 290px;
+  max-width: 82vw;
+  flex-shrink: 0;
+  background-color: var(--fond-sous-carte);
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure-claire);
+  border-top: 3px solid var(--vert);
+}
+
+.etoiles {
+  color: #f59e0b;
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+}
+
+.texte-avis {
+  margin: 0 0 10px 0;
+  font-size: 0.94rem;
+  color: var(--texte-clair);
+}
+
+.auteur-avis {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--texte-doux);
+}
+
+/* ---------- À propos & Contact ---------- */
+.point-cle {
+  background-color: var(--fond-sous-carte);
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure-claire);
+  border-top: 3px solid var(--vert);
+}
+
+.point-cle h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.05rem;
+}
+
+.point-cle p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--texte-clair);
+}
+
+.infos-contact p {
+  margin: 6px 0;
+  color: var(--texte-clair);
+}
+
+/* ---------- Modèles (page evenementiel.html) ---------- */
+.grille-modeles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.carte-modele {
+  background-color: var(--fond-sous-carte);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure-claire);
+  border-top: 4px solid var(--vert);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.carte-modele:hover {
+  transform: translateY(-3px);
+}
+
+.carte-modele h3 {
+  margin: 10px 0 8px 0;
+  color: #ffffff;
+}
+
+.carte-modele p {
+  margin: 0 0 16px 0;
+  font-size: 0.92rem;
+  color: var(--texte-clair);
+}
+
+.tag-modele {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.76rem;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--texte);
+}
+
+.btn-apercu {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--vert-doux);
+  transition: color 0.2s;
+}
+
+.btn-apercu:hover {
+  color: #ffffff;
+}
+
+.theme-mariage { border-top-color: #e6c79c; }
+.theme-mariage .tag-modele { color: #f3dfc1; background-color: rgba(230, 199, 156, 0.15); }
+
+.theme-anniversaire { border-top-color: #f59e0b; }
+.theme-anniversaire .tag-modele { color: #fcd34d; background-color: rgba(245, 158, 11, 0.15); }
+
+.theme-entreprise { border-top-color: #3b82f6; }
+.theme-entreprise .tag-modele { color: #93c5fd; background-color: rgba(59, 130, 246, 0.15); }
+
+.theme-festival { border-top-color: #ec4899; }
+.theme-festival .tag-modele { color: #f9a8d4; background-color: rgba(236, 72, 153, 0.15); }
+
+.theme-famille { border-top-color: #84cc16; }
+.theme-famille .tag-modele { color: #bef264; background-color: rgba(132, 204, 22, 0.15); }
+
+.theme-sport { border-top-color: #ef4444; }
+.theme-sport .tag-modele { color: #fca5a5; background-color: rgba(239, 68, 68, 0.15); }
+
+.theme-soiree { border-top-color: #a855f7; }
+.theme-soiree .tag-modele { color: #d8b4fe; background-color: rgba(168, 85, 247, 0.15); }
+
+.theme-vernissage { border-top-color: #e5e7eb; }
+.theme-vernissage .tag-modele { color: #f9fafb; background-color: rgba(229, 231, 235, 0.15); }
+
+/* ---------- Pied de page ---------- */
+footer {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--bordure);
+  margin-top: 20px;
+}
+
+@keyframes defilement-bandeau {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Tablette & Mobile ---------- */
+@media (max-width: 900px) {
+  .mise-en-page {
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px;
+  }
+
+  nav {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  nav a {
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    font-size: 0.88rem;
+    border-left-width: 3px;
+  }
+
+  nav a:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 14px;
+  }
+
+  .logo-banniere {
+    max-width: 300px;
+  }
+
+  .mise-en-page,
+  .contenu-principal,
+  main,
+  section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .mise-en-page {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  section {
+    padding: 18px 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .liste-services,
+  .grille-tarifs,
+  .points-a-propos,
+  .liste-projets,
+  .grille-modeles {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .carte-service,
+  .carte-tarif,
+  .carte-projet,
+  .point-cle,
+  .carte-modele {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .piste-defilante img {
+    width: 210px;
+    height: 125px;
+  }
+
+  .carte-avis {
+    width: 260px;
+  }
+
+  .lien-details,
+  .bouton-contact {
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-apercu {
+    display: block;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--bordure-claire);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .piste-defilante,
+  .piste-avis {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
